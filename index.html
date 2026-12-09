@@ -38,8 +38,8 @@ nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);fl
 .links a:hover{opacity:1;text-decoration:underline}
 .lang{border:2px solid var(--gold);background:transparent;color:#fff;font:700 15px Rubik,Arial,sans-serif;border-radius:99px;padding:8px 16px;min-height:44px;cursor:pointer}
 .lang:hover,.lang:focus-visible{background:var(--gold);color:#3a2500;outline:none}
-.hero{color:#fff;position:relative;overflow:hidden;background:linear-gradient(to left,#082a57 0%,#0b3a74e6 38%,#0d3d7859 72%,#0d3d7826 100%),url(img/map.jpg) center/cover no-repeat;min-height:min(92svh,860px);display:flex;align-items:center}
-html[dir=ltr] .hero{background:linear-gradient(to right,#082a57 0%,#0b3a74e6 38%,#0d3d7859 72%,#0d3d7826 100%),url(img/map.jpg) center/cover no-repeat}
+.hero{color:#fff;position:relative;overflow:hidden;background:linear-gradient(to left,#082a57 0%,#0b3a74e6 38%,#0d3d7859 72%,#0d3d7826 100%),url(img/bg.jpg) center/cover no-repeat;min-height:min(92svh,860px);display:flex;align-items:center}
+html[dir=ltr] .hero{background:linear-gradient(to right,#082a57 0%,#0b3a74e6 38%,#0d3d7859 72%,#0d3d7826 100%),url(img/bg.jpg) center/cover no-repeat}
 .hero .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .hero .text{display:grid;gap:24px}
 .collage{position:relative;aspect-ratio:1/1;max-height:640px}
@@ -55,7 +55,8 @@ html[dir=ltr] .hero{background:linear-gradient(to right,#082a57 0%,#0b3a74e6 38%
 .btn.gold{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#3a2500;box-shadow:0 4px 0 #b06f00}
 .btn.ghost{border:2px solid #ffffffb3;color:#fff}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:600px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .fact{background:#06214a99;backdrop-filter:blur(4px);border:1px solid #ffffff40;border-radius:18px;padding:12px 16px}
 .fact b{display:block;font:800 clamp(28px,3vw,38px) Rubik,Arial,sans-serif;color:var(--gold);white-space:nowrap}
 .fact span{font-size:15px;color:#e5f1ff}
