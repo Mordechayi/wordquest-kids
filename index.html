@@ -98,6 +98,22 @@ details p{color:var(--soft);margin-top:10px}
 .end{background:linear-gradient(180deg,var(--green),#1f7a2d);color:#fff;text-align:center}
 .end h2{margin-bottom:12px}
 .end p{max-width:56ch;margin:0 auto 24px;color:#eaffea}
+.contact{background:var(--card);border-block:1px solid var(--line)}
+.contact .two{align-items:start}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:grid;gap:6px;font-weight:700}
+label.full,.full{grid-column:1/-1}
+input,select,textarea{font:16px Assistant,Arial,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px color-mix(in srgb,var(--sky) 30%,transparent)}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--soft)}
+.check input{width:22px;height:22px;min-height:0;flex:none;margin-top:3px}
+.note{font-size:14px;color:var(--soft)}
+.msg{font-weight:700;padding:12px 16px;border-radius:14px}
+.msg.ok{background:color-mix(in srgb,var(--green) 18%,transparent)}
+.msg.bad{background:#e5484d26}
+.hp{position:absolute;left:-9999px}
+@media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--deep);color:#cfe0f5;padding:26px max(5vw,16px);font-size:15px}
 footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 @media(prefers-reduced-motion:no-preference){.shot.a{animation:floatA 6s ease-in-out infinite alternate}.shot.b{animation:floatB 7s ease-in-out infinite alternate}@keyframes floatA{to{transform:rotate(-2deg) translateY(-10px)}}@keyframes floatB{to{transform:rotate(3deg) translateY(10px)}}}
@@ -175,7 +191,6 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
     <figure><img src="img/boy.jpg" alt="" loading="lazy" width="1280" height="720"><figcaption><span class="he">תשובה נכונה מקבלת ✓ ירוק וכוכב</span><span class="en">A right answer gets a green tick and a star</span></figcaption></figure>
     <figure><img src="img/gifts.jpg" alt="" loading="lazy" width="1280" height="720"><figcaption><span class="he">אותיות קופצות מתוך מתנות</span><span class="en">Letters jump out of gifts</span></figcaption></figure>
     <figure><img src="img/israel.jpg" alt="" loading="lazy" width="1280" height="720"><figcaption><span class="he">מילים מהעולם של הילד</span><span class="en">Words from the child's own world</span></figcaption></figure>
-    <figure><img src="img/music.jpg" alt="" loading="lazy" width="1280" height="720"><figcaption><span class="he">שיר קצב: מוצאים את המילה החסרה</span><span class="en">Rhythm song: find the missing word</span></figcaption></figure>
     <figure><img src="img/house.jpg" alt="" loading="lazy" width="1280" height="720"><figcaption><span class="he">מטיילים בבית ומוצאים חפצים</span><span class="en">Walk through the house and find things</span></figcaption></figure>
   </div>
 </div>
@@ -204,10 +219,34 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   <details><summary><span class="he">כמה זמן ביום?</span><span class="en">How long each day?</span></summary><p><span class="he">תחנה לוקחת כמה דקות. רבע שעה ביום, עם החימום היומי, מספיקה כדי להתקדם יפה.</span><span class="en">A station takes a few minutes. A quarter of an hour a day, with the daily warm-up, is enough to move forward well.</span></p></details>
 </div></section>
 
+<section class="band contact" id="contact" hidden><div class="wrap two">
+  <div>
+    <h2><span class="he">צרו קשר</span><span class="en">Contact us</span></h2>
+    <p style="margin-top:14px;color:var(--soft)"><span class="he">רוצים לנסות את המשחק, לשאול שאלה או לקבל עדכון כשיוצאת גרסה חדשה? השאירו פרטים ונחזור אליכם.</span><span class="en">Want to try the game, ask a question or hear when a new version is out? Leave your details and we will get back to you.</span></p>
+    <ul class="ticks">
+      <li><span class="he">גרסת ניסיון למשפחות</span><span class="en">A trial for families</span></li>
+      <li><span class="he">רישיון לבית ספר או לתלמוד תורה</span><span class="en">A licence for a school</span></li>
+      <li><span class="he">שאלות והערות</span><span class="en">Questions and feedback</span></li>
+    </ul>
+  </div>
+  <form id="form" novalidate>
+    <label><span><span class="he">שם</span><span class="en">Name</span></span><input id="f-name" name="name" autocomplete="name" required></label>
+    <label><span><span class="he">טלפון</span><span class="en">Phone</span></span><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
+    <label class="full"><span><span class="he">אימייל</span><span class="en">Email</span></span><input id="f-email" name="email" type="email" autocomplete="email" required></label>
+    <label><span><span class="he">מה מעניין אתכם?</span><span class="en">What is it about?</span></span><select id="f-topic" name="topic"><option value="trial">ניסיון למשפחה / Family trial</option><option value="school">בית ספר / School</option><option value="question">שאלה / Question</option><option value="other">אחר / Other</option></select></label>
+    <label><span><span class="he">כיתה של הילד (לא חובה)</span><span class="en">Child's grade (optional)</span></span><input id="f-grade" name="grade"></label>
+    <label class="full"><span><span class="he">הודעה</span><span class="en">Message</span></span><textarea id="f-msg" name="message"></textarea></label>
+    <input class="hp" id="f-hp" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="check full"><input id="f-ok" type="checkbox" required><span><span class="he">אני מסכים/ה שתחזרו אליי בעניין המשחק. הפרטים לא יועברו לאף אחד אחר.</span><span class="en">I agree to be contacted about the game. Details are not passed to anyone else.</span></span></label>
+    <div class="full"><button class="btn gold" id="f-send" type="submit"><span class="he">שליחה</span><span class="en">Send</span></button></div>
+    <p class="msg full" id="f-out" role="status" hidden></p>
+  </form>
+</div></section>
+
 <section class="band end"><div class="wrap">
   <h2><span class="he">מתחילים מהאות הראשונה</span><span class="en">Start from the very first letter</span></h2>
   <p><span class="he">WordQuest Kids למחשבי Windows: 15 עולמות, 207 תחנות, הכול בקול ובלי אינטרנט.</span><span class="en">WordQuest Kids for Windows: 15 worlds, 207 stations, all spoken aloud and fully offline.</span></p>
-  <a class="btn gold" href="#screens"><span class="he">לראות את המשחק</span><span class="en">See the game</span></a>
+  <a class="btn gold" id="end-cta" href="#screens"><span class="he">לראות את המשחק</span><span class="en">See the game</span></a>
 </div></section>
 
 <footer><div class="wrap">
@@ -227,6 +266,32 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   try { start = localStorage.getItem('wq-lang') || (location.hash === '#en' ? 'en' : 'he'); } catch (e) { if (location.hash === '#en') start = 'en'; }
   set(start);
   document.getElementById('lang').addEventListener('click', () => set(root.lang === 'he' ? 'en' : 'he'));
+  // where the contact form sends: empty = the form stays hidden, so nothing is ever lost
+  const FORM_ENDPOINT = '';
+  const he = () => root.lang === 'he';
+  if (FORM_ENDPOINT) {
+    document.getElementById('contact').hidden = false;
+    for (const nav of document.querySelectorAll('.links')) nav.insertAdjacentHTML('beforeend', '<a href="#contact"><span class="he">צור קשר</span><span class="en">Contact</span></a>');
+    const cta = document.getElementById('end-cta'); cta.href = '#contact'; cta.innerHTML = '<span class="he">השאירו פרטים</span><span class="en">Get in touch</span>';
+    const form = document.getElementById('form'), out = document.getElementById('f-out'), send = document.getElementById('f-send');
+    const say = (ok, t) => { out.hidden = false; out.className = 'msg full ' + (ok ? 'ok' : 'bad'); out.textContent = t; };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const v = (id) => document.getElementById(id).value.trim();
+      if (!v('f-name') || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('f-email'))) return say(false, he() ? 'נא למלא שם ואימייל תקין.' : 'Please fill in a name and a valid email.');
+      if (!document.getElementById('f-ok').checked) return say(false, he() ? 'נא לאשר שנחזור אליכם.' : 'Please agree to be contacted.');
+      if (v('f-hp')) return;
+      send.disabled = true;
+      try {
+        const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ subject: 'WordQuest Kids: ' + v('f-topic'), name: v('f-name'), phone: v('f-phone'), email: v('f-email'), topic: v('f-topic'), grade: v('f-grade'), message: v('f-msg'), language: root.lang }) });
+        if (!r.ok) throw new Error(r.status);
+        form.reset();
+        say(true, he() ? 'תודה! הפרטים התקבלו ונחזור אליכם בהקדם.' : 'Thank you! We received your details and will get back to you soon.');
+      } catch (err) {
+        say(false, he() ? 'השליחה לא הצליחה. נסו שוב בעוד רגע.' : 'Sending failed. Please try again in a moment.');
+      } finally { send.disabled = false; }
+    });
+  }
   const dlg = document.getElementById('big');
   const open = (f) => { document.getElementById('bigimg').src = f.querySelector('img').src; const c = [...f.querySelectorAll('figcaption span')].find(x => getComputedStyle(x).display !== 'none'); document.getElementById('bigcap').textContent = c ? c.textContent : ''; if (dlg.showModal) dlg.showModal(); };
   for (const f of document.querySelectorAll('.shots figure')) { f.tabIndex = 0; f.addEventListener('click', () => open(f)); f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(f); } }); }
