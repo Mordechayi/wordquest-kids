@@ -38,8 +38,16 @@ nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);fl
 .links a:hover{opacity:1;text-decoration:underline}
 .lang{border:2px solid var(--gold);background:transparent;color:#fff;font:700 15px Rubik,Arial,sans-serif;border-radius:99px;padding:8px 16px;min-height:44px;cursor:pointer}
 .lang:hover,.lang:focus-visible{background:var(--gold);color:#3a2500;outline:none}
-.hero{background:linear-gradient(180deg,var(--sky),var(--deep));color:#fff;padding-bottom:0;position:relative;overflow:hidden}
-.hero .wrap{display:grid;gap:28px}
+.hero{color:#fff;position:relative;overflow:hidden;background:linear-gradient(to left,#082a57 0%,#0b3a74e6 38%,#0d3d7859 72%,#0d3d7826 100%),url(img/map.jpg) center/cover no-repeat;min-height:min(92svh,860px);display:flex;align-items:center}
+html[dir=ltr] .hero{background:linear-gradient(to right,#082a57 0%,#0b3a74e6 38%,#0d3d7859 72%,#0d3d7826 100%),url(img/map.jpg) center/cover no-repeat}
+.hero .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .text{display:grid;gap:24px}
+.collage{position:relative;aspect-ratio:1/1;max-height:640px}
+.shot{position:absolute;border:7px solid var(--gold);border-radius:22px;overflow:hidden;box-shadow:0 22px 50px #0009;background:var(--gold2)}
+.shot img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.shot.a{width:88%;top:4%;inset-inline-start:0;transform:rotate(-3deg)}
+.shot.b{width:62%;bottom:8%;inset-inline-end:0;transform:rotate(4deg)}
+.badge{position:absolute;inset-inline-start:6%;bottom:2%;background:var(--green);color:#fff;font:800 18px Rubik,Arial,sans-serif;padding:10px 18px;border-radius:99px;box-shadow:0 6px 0 #1f6e2a;transform:rotate(-4deg)}
 .hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:800;max-width:15ch}
 .lead{font-size:clamp(18px,1.9vw,22px);max-width:60ch;color:#e5f1ff}
 .cta{display:flex;gap:14px;flex-wrap:wrap}
@@ -47,13 +55,10 @@ nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);fl
 .btn.gold{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#3a2500;box-shadow:0 4px 0 #b06f00}
 .btn.ghost{border:2px solid #ffffffb3;color:#fff}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.frame{border-radius:28px;border:8px solid var(--gold);background:var(--gold2);box-shadow:0 18px 40px #0007;overflow:hidden;aspect-ratio:16/9;margin-bottom:-90px;position:relative}
-.frame img{width:100%;height:100%;object-fit:cover}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px}
-.fact{background:#ffffff1f;border:1px solid #ffffff40;border-radius:18px;padding:12px 16px}
+.fact{background:#06214a99;backdrop-filter:blur(4px);border:1px solid #ffffff40;border-radius:18px;padding:12px 16px}
 .fact b{display:block;font:800 clamp(28px,3vw,38px) Rubik,Arial,sans-serif;color:var(--gold);white-space:nowrap}
 .fact span{font-size:15px;color:#e5f1ff}
-.after{padding-top:140px}
 .path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:36px;position:relative}
 .path svg.road{position:absolute;inset:18px 0 auto;width:100%;height:60px;z-index:0}
 .stop{position:relative;z-index:1;text-align:center}
@@ -68,16 +73,18 @@ nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);fl
 .track img{aspect-ratio:16/9;object-fit:cover;width:100%}
 .track div{padding:20px 22px}
 .track p{color:var(--soft);margin-top:6px}
-.shots{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 16px;margin-top:28px}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
 .shots img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.shots:focus-visible{outline:3px solid var(--sky);outline-offset:4px;border-radius:20px}
-.shots:focus:not(:focus-visible){outline:none}
-.shots figure{flex:0 0 min(78%,560px);margin:0;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.shots figure:hover,.shots figure:focus-visible{transform:translateY(-4px);outline:3px solid var(--gold);outline-offset:2px}
+.shots figure:first-child{grid-column:span 2;grid-row:span 2}
+.shots figure:first-child figcaption{font-size:19px}
+dialog{border:0;padding:0;background:transparent;max-width:min(1200px,94vw)}
+dialog::backdrop{background:#061325e6}
+dialog img{border:6px solid var(--gold);border-radius:18px;width:100%}
+dialog p{color:#fff;text-align:center;font:700 20px Rubik,Arial,sans-serif;margin-top:12px}
+dialog button{position:absolute;top:-8px;inset-inline-end:-8px;width:48px;height:48px;border-radius:50%;border:0;background:var(--gold);font-size:26px;cursor:pointer}
+.shots figure{margin:0;cursor:zoom-in;transition:transform .2s;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .shots figcaption{padding:12px 16px;font-weight:600}
-.row{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.arrows{display:flex;gap:10px}
-.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
-.arrows button:focus-visible{outline:3px solid var(--sky)}
 .parents{background:var(--card);border-block:1px solid var(--line)}
 .two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
 .ticks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
@@ -92,10 +99,10 @@ details p{color:var(--soft);margin-top:10px}
 .end p{max-width:56ch;margin:0 auto 24px;color:#eaffea}
 footer{background:var(--deep);color:#cfe0f5;padding:26px max(5vw,16px);font-size:15px}
 footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
-@media(prefers-reduced-motion:no-preference){.frame{animation:rise .9s ease-out both}@keyframes rise{from{transform:translateY(40px);opacity:0}}}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.links{display:none}}
-@media(max-width:720px){.path{grid-template-columns:minmax(0,1fr)}.path svg.road{display:none}.stop{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;text-align:start;align-items:center}.node{margin:0}.tracks,.two{grid-template-columns:minmax(0,1fr)}.frame{margin-bottom:-50px;border-width:5px}.after{padding-top:90px}}
-@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.cta .btn{flex:1 1 100%}}
+@media(prefers-reduced-motion:no-preference){.shot.a{animation:floatA 6s ease-in-out infinite alternate}.shot.b{animation:floatB 7s ease-in-out infinite alternate}@keyframes floatA{to{transform:rotate(-2deg) translateY(-10px)}}@keyframes floatB{to{transform:rotate(3deg) translateY(10px)}}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.links{display:none}.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero{background-position:30% center}.collage{max-width:560px;width:100%;margin:0 auto;aspect-ratio:5/4}.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.path{grid-template-columns:minmax(0,1fr)}.path svg.road{display:none}.stop{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;text-align:start;align-items:center}.node{margin:0}.tracks,.two{grid-template-columns:minmax(0,1fr)}.shot{border-width:5px}}
+@media(max-width:600px){.shots{grid-template-columns:minmax(0,1fr)}.shots figure:first-child{grid-column:auto;grid-row:auto}.grid{grid-template-columns:minmax(0,1fr)}.cta .btn{flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -114,6 +121,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 </div></nav>
 
 <header class="hero band" id="top"><div class="wrap">
+ <div class="text">
   <h1><span class="he">אנגלית שילדים לומדים לבד, בעברית</span><span class="en">English children learn on their own, guided in Hebrew</span></h1>
   <p class="lead"><span class="he">משחק מחשב שמוביל את הילד מהאותיות הראשונות ועד משפטים ודקדוק. מדריך או מדריכה מסבירים כל דבר בקול, בעברית, והילד מתקדם על מפה של עולמות ותחנות.</span><span class="en">A computer game that takes a child from the first letters all the way to sentences and grammar. A friendly guide explains everything aloud in Hebrew, and the child moves along a map of worlds and stations.</span></p>
   <div class="cta">
@@ -126,10 +134,15 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
     <div class="fact"><b>40+</b><span class="he">סוגי משחקים</span><span class="en">game types</span></div>
     <div class="fact"><b>0</b><span class="he">אינטרנט נדרש</span><span class="en">internet needed</span></div>
   </div>
-  <div class="frame"><img src="img/map.jpg" alt="מפת העולם במשחק עם תחנות ממוספרות / The game map with numbered stations" width="1280" height="720"></div>
+ </div>
+ <div class="collage" aria-hidden="true">
+  <div class="shot a"><img src="img/cards.jpg" alt="" width="1280" height="720"></div>
+  <div class="shot b"><img src="img/boy.jpg" alt="" width="1280" height="720"></div>
+  <div class="badge"><span class="he">✓ נכון!</span><span class="en">✓ Right!</span></div>
+ </div>
 </div></header>
 
-<section class="band after" id="path"><div class="wrap">
+<section class="band" id="path"><div class="wrap">
   <h2><span class="he">מסלול אחד, צעד אחרי צעד</span><span class="en">One path, one step at a time</span></h2>
   <div class="path">
     <svg class="road" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M40 36 C200 0 300 60 500 30 S800 0 960 36" fill="none" stroke="#ffc93c" stroke-width="10" stroke-dasharray="2 18" stroke-linecap="round"/></svg>
@@ -154,11 +167,9 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 </div></section>
 
 <section class="band" id="screens" style="padding-top:0"><div class="wrap">
-  <div class="row">
-    <h2><span class="he">מתוך המשחק</span><span class="en">Inside the game</span></h2>
-    <div class="arrows"><button type="button" id="prev" aria-label="Previous">‹</button><button type="button" id="next" aria-label="Next">›</button></div>
-  </div>
+  <h2><span class="he">מתוך המשחק</span><span class="en">Inside the game</span></h2>
   <div class="shots" id="shots">
+    <figure><img src="img/map.jpg" alt="" loading="lazy" width="1280" height="720"><figcaption><span class="he">מפת העולם: כל תחנה נפתחת אחרי הקודמת</span><span class="en">The world map: each station opens after the last</span></figcaption></figure>
     <figure><img src="img/cards.jpg" alt="" loading="lazy" width="1280" height="720"><figcaption><span class="he">שומעים מילה ובוחרים את התמונה</span><span class="en">Hear a word and pick the picture</span></figcaption></figure>
     <figure><img src="img/boy.jpg" alt="" loading="lazy" width="1280" height="720"><figcaption><span class="he">תשובה נכונה מקבלת ✓ ירוק וכוכב</span><span class="en">A right answer gets a green tick and a star</span></figcaption></figure>
     <figure><img src="img/gifts.jpg" alt="" loading="lazy" width="1280" height="720"><figcaption><span class="he">אותיות קופצות מתוך מתנות</span><span class="en">Letters jump out of gifts</span></figcaption></figure>
@@ -166,6 +177,8 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
     <figure><img src="img/music.jpg" alt="" loading="lazy" width="1280" height="720"><figcaption><span class="he">שיר קצב: מוצאים את המילה החסרה</span><span class="en">Rhythm song: find the missing word</span></figcaption></figure>
     <figure><img src="img/house.jpg" alt="" loading="lazy" width="1280" height="720"><figcaption><span class="he">מטיילים בבית ומוצאים חפצים</span><span class="en">Walk through the house and find things</span></figcaption></figure>
   </div>
+</div>
+  <dialog id="big"><button type="button" id="close" aria-label="Close">×</button><img id="bigimg" alt=""><p id="bigcap"></p></dialog>
 </div></section>
 
 <section class="band parents" id="parents"><div class="wrap two">
@@ -213,12 +226,11 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   try { start = localStorage.getItem('wq-lang') || (location.hash === '#en' ? 'en' : 'he'); } catch (e) { if (location.hash === '#en') start = 'en'; }
   set(start);
   document.getElementById('lang').addEventListener('click', () => set(root.lang === 'he' ? 'en' : 'he'));
-  const s = document.getElementById('shots');
-  const step = (d) => { const f = s.querySelector('figure'); const w = f ? f.getBoundingClientRect().width + 18 : 400; s.scrollBy({ left: d * w * (root.dir === 'rtl' ? -1 : 1), behavior: 'smooth' }); };
-  document.getElementById('prev').addEventListener('click', () => step(-1));
-  document.getElementById('next').addEventListener('click', () => step(1));
-  s.tabIndex = 0;
-  s.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') step(root.dir === 'rtl' ? 1 : -1); if (e.key === 'ArrowRight') step(root.dir === 'rtl' ? -1 : 1); });
+  const dlg = document.getElementById('big');
+  const open = (f) => { document.getElementById('bigimg').src = f.querySelector('img').src; const c = [...f.querySelectorAll('figcaption span')].find(x => getComputedStyle(x).display !== 'none'); document.getElementById('bigcap').textContent = c ? c.textContent : ''; if (dlg.showModal) dlg.showModal(); };
+  for (const f of document.querySelectorAll('.shots figure')) { f.tabIndex = 0; f.addEventListener('click', () => open(f)); f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(f); } }); }
+  document.getElementById('close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
 }
 </script>
 </body>
